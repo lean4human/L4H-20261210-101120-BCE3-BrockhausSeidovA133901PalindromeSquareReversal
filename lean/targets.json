@@ -24,6 +24,30 @@
           "value": "该猜想问的是，是否有任意大的十进制回文数，其平方逆序后得到另一个完全平方数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero has reversal zero and is excluded by the nonpalindromic-square condition. The natural bound zero is included. Reversal reads leading zeros with their numeric value.",
+        "correspondence": {
+          "conclusion": "For each natural B there exists a qualifying p strictly greater than B, with a natural square-root witness q for the reversed square.",
+          "correspondence": "Unfolding the frozen member predicate gives the three displayed conjuncts. The strict-bound condition is equivalent to infinitude of the sequence.",
+          "definitions": "The frozen manuscript and Lean target use ordinary decimal numeric reversal and characterize palindromes by equality with that reversal.",
+          "hypotheses": "All variables range over the naturals with the stated decimal conventions. The three digit and square conditions constrain each member.",
+          "reviewer": "site-review-AW1CCegPVgAx-u5hB1Mh7E22ncaCZEjm7zI7gLjor3I",
+          "scope": "The source review covers the sole infinitude conjecture in A133901 and its member definition. The TrureTuring declaration supplies the later proof.",
+          "source_statement": "A133901 COMMENTS item 2 conjectures that the sequence is infinite. NAME and the first CROSSREFS item give its member conditions."
+        },
+        "dependencies": "Read A133901 NAME, COMMENTS, CROSSREFS, and AUTHOR, together with the quoted A128921 definition. The target uses Mathlib natural-number digit operations.",
+        "domains": "The input n, bound B, member p, and witness q vary over natural numbers. The radix is ten throughout.",
+        "evidence": {
+          "audit_sha256": "58fbec12d7dab7b146ff430e2bfad9aaf33ef4cd8362bcbca036c5d9475d2190",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f110493ae4483ffeb7bf29259bbd6d5fce2123d053c541b2977caf52ee1304c7"
+        },
+        "nonvacuity": "The OEIS example at local line 250 exhibits the member 1119111 and its reversed-square root 1109211. The target requires a member above each bound.",
+        "preparer": "site-publication-d4d2c5d2ef5803fbce3eb699bd9746314a9a0c9c",
+        "reviewer": "site-review-AW1CCegPVgAx-u5hB1Mh7E22ncaCZEjm7zI7gLjor3I",
+        "source_sha256": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3",
+        "target_digest": "f4e0d0a9320a4f87c71ae16457aab74ac966b084ccb137b392b9a64da808f317"
+      },
       "source": {
         "authors": [
           "Klaus Brockhaus",
@@ -35,7 +59,7 @@
         "revision": "d4d2c5d2ef5803fbce3eb699bd9746314a9a0c9c",
         "sha256": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4e0d0a9320a4f87c71ae16457aab74ac966b084ccb137b392b9a64da808f317"
     }
   }
