@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101120-BCE3-BrockhausSeidovA133901PalindromeSquareReversal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a natural number $n$, let $R(n)$ be the natural number obtained by reversing the digits of its usual decimal representation. The Brockhaus–Seidov conjecture asserts that for every natural number $B$, there exist natural numbers $p>B$ and $q$ such that\n$$\nR(p)=p,\\qquad R(p^2)\\ne p^2,\\qquad R(p^2)=q^2.\n$$\nEquivalently, OEIS A133901 has infinitely many terms.",
+          "title": "Brockhaus–Seidov conjecture on the infinitude of OEIS A133901",
+          "value": "The conjecture asks whether the square of a decimal palindrome can reverse to a distinct perfect square for arbitrarily large palindromes."
+        },
+        "zh": {
+          "statement": "对自然数 $n$，记 $R(n)$ 为将其通常十进制表示的数字逆序后得到的自然数。Brockhaus–Seidov 猜想断言，对任意自然数 $B$，都存在自然数 $p>B$ 和 $q$，满足\n$$\nR(p)=p,\\qquad R(p^2)\\ne p^2,\\qquad R(p^2)=q^2.\n$$\n等价地，OEIS A133901 有无穷多项。",
+          "title": "Brockhaus–Seidov 关于 OEIS A133901 无穷性的猜想",
+          "value": "该猜想问的是，是否有任意大的十进制回文数，其平方逆序后得到另一个完全平方数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Klaus Brockhaus",
+          "Zak Seidov"
+        ],
+        "locator": "A133901, COMMENTS, second item, “Conjecture: Sequence is infinite.” Membership is specified in NAME and in the A128921 description in the first CROSSREFS item.",
+        "path": "README.md",
+        "prior_credit": "Klaus Brockhaus and Zak Seidov posed the conjecture in OEIS A133901 in 2007. The cited TrureTuring Lean theorem proves the full conjecture by establishing that its members are unbounded.",
+        "revision": "d4d2c5d2ef5803fbce3eb699bd9746314a9a0c9c",
+        "sha256": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3"
+      },
+      "state": "preparing",
+      "target_digest": "f4e0d0a9320a4f87c71ae16457aab74ac966b084ccb137b392b9a64da808f317"
+    }
+  }
 }
