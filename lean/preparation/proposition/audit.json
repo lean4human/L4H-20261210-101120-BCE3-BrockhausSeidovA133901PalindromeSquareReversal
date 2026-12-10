@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero reverses to zero. Zeros at the end of the input become leading zeros and contribute nothing to the output value.",
+      "clause": "decimal-reversal",
+      "conclusion": "The result is the numerical value of the reversed digit string, which is the R used in all three membership relations.",
+      "definitions": "Nat.digits lists base-ten digits from least significant to most significant. Reversing that list before Nat.ofDigits reads the usual decimal digits in reversed order.",
+      "dependencies": "Target.lean imports Mathlib for Nat.digits and Nat.ofDigits. The OEIS entry identifies decimal palindromes in its cross-references.",
+      "hypotheses": "Both digit operations use radix ten. The input is the ordinary unpadded decimal representation specified in the manuscript.",
+      "nonvacuity": "The digit operations give a value at every input, including zero and numbers ending with zero, so the definition is total.",
+      "quantifiers": "The definition applies to each natural input n and returns a natural number.",
+      "scope_and_credit": "This definition implements the reversal used in A133901 NAME and the accompanying A128921 description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate p = 0 fails the nonpalindromic-square condition. Positive palindromes have nonzero final digits, and the same is true of their squares.",
+      "clause": "sequence-membership",
+      "conclusion": "The third conjunct reverses p squared and equates it to q squared. Together with the second conjunct it forces the two squares to differ.",
+      "definitions": "The displayed equality R(p)=p matches IsPalindrome10 p. The Lean negation of IsPalindrome10 on p squared gives the displayed inequality.",
+      "dependencies": "The conditions use the same numeric reversal A133901.rev10 and natural-number squaring in all three comparisons.",
+      "hypotheses": "A128921 supplies the palindrome and reversed-square conditions. A133901 NAME adds that the original square is nonpalindromic.",
+      "nonvacuity": "The EXAMPLE at archive line 250 exhibits p = 1119111 and q = 1109211 with distinct squares related by reversal.",
+      "quantifiers": "The surrounding sentence chooses p above B and gives a natural q for that p. Lean places the q witness inside the membership predicate.",
+      "scope_and_credit": "The three conjuncts express the member definition from A133901 and A128921. COMMENTS item 1 supplies an alternate description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a valid input and bound. Dropping leading zeros from the reversed representation leaves its numeric value unchanged.",
+      "clause": "natural-domain-and-decimal-conventions",
+      "conclusion": "The conventions make reversal numeric and give the same equality tests in the manuscript formulas and in Target.lean.",
+      "definitions": "Ordinary base-ten notation has no leading zeros except for the single zero digit representing zero. Nat.ofDigits interprets the reversed digits as a value.",
+      "dependencies": "The decimal convention uses the base-ten arguments to the Mathlib digit operations and the natural-number binders.",
+      "hypotheses": "The only conventions here are the natural-number domain and decimal digit handling. The statement places no further restriction on the bound.",
+      "nonvacuity": "The bound B = 0 is included, and any witness at that bound must be positive because B < p is strict.",
+      "quantifiers": "The natural domain applies to n, B, p and q. The Lean signatures and the bound and witness binders all use Nat.",
+      "scope_and_credit": "The manuscript and both publication languages spell out the decimal conventions used for the OEIS membership test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural bound zero is included. The inequality is strict so a fixed member at the bound cannot satisfy the statement.",
+      "clause": "unboundedness",
+      "conclusion": "An infinite subset of the naturals cannot fit in the finite interval from zero to B. An unbounded subset cannot be finite because every finite subset has a natural upper bound.",
+      "definitions": "Each member is a natural number satisfying the three stated digit and square requirements. The sequence enumerates the qualifying numbers.",
+      "dependencies": "The reformulation uses finiteness of bounded intervals in the naturals and the equivalent definition of A133901 membership in NAME and CROSSREFS.",
+      "hypotheses": "The target has no extra premises. The strict bound and the membership conditions are required of each chosen witness.",
+      "nonvacuity": "The conclusion requires new members beyond every chosen bound. The finite list of examples in the OEIS entry illustrates membership.",
+      "quantifiers": "Every natural B is quantified first, followed by a member p above that B and the square-root witness within membership.",
+      "scope_and_credit": "A133901 COMMENTS item 2 is the conjecture attributed to Klaus Brockhaus and Zak Seidov. The fixed TrureTuring theorem is the later proof of this proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f110493ae4483ffeb7bf29259bbd6d5fce2123d053c541b2977caf52ee1304c7",
+  "repository": "lean4human/L4H-20261210-101120-BCE3-BrockhausSeidovA133901PalindromeSquareReversal",
+  "reviewer_operation": "site-review-AW1CCegPVgAx-u5hB1Mh7E22ncaCZEjm7zI7gLjor3I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover numeric decimal reversal, all three member tests, the natural domain and decimal conventions, and the infinitude quantifiers. A133901 NAME and CROSSREFS fix membership, COMMENTS item 2 gives the sole conjecture, and AUTHOR records Brockhaus and Seidov. COMMENTS item 1 supplies another member description. The EXAMPLE and the table illustrate the sequence. The other CROSSREFS identify separate sequences.",
+  "source_digest": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3",
+  "target_id": "proposition"
+}

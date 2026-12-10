@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a natural number $n$, let $R(n)$ be the natural number obtained by reversing the digits of its usual decimal representation.",
+      "id": "decimal-reversal",
+      "lean_fragment": "def A133901.rev10 (n : ℕ) : ℕ :=\n  Nat.ofDigits 10 (Nat.digits 10 n).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR(p)=p,\\qquad R(p^2)\\ne p^2,\\qquad R(p^2)=q^2.\n$$",
+      "id": "sequence-membership",
+      "lean_fragment": "def A133901.IsPalindrome10 (n : ℕ) : Prop :=\n  A133901.rev10 n = n\n\n/-- A decimal palindrome whose square reverses to a different square. -/\ndef A133901.IsMember (p : ℕ) : Prop :=\n  A133901.IsPalindrome10 p ∧ ¬ A133901.IsPalindrome10 (p ^ 2) ∧\n    ∃ q : ℕ, A133901.rev10 (p ^ 2) = q ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All variables range over $\\mathbb{N}$. Decimal representations have no leading zeros, apart from the representation of zero itself. After reversal, any leading zeros are ignored when reading the result as a number.",
+      "id": "natural-domain-and-decimal-conventions",
+      "lean_fragment": "def A133901.rev10 (n : ℕ) : ℕ :=\n  Nat.ofDigits 10 (Nat.digits 10 n).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Brockhaus–Seidov conjecture asserts that for every natural number $B$, there exist natural numbers $p>B$ and $q$ such that\n$$\nR(p)=p,\\qquad R(p^2)\\ne p^2,\\qquad R(p^2)=q^2.\n$$\nEquivalently, OEIS A133901 has infinitely many terms.",
+      "id": "unboundedness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ p : ℕ, B < p ∧ A133901.IsMember p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4d2c5d2ef5803fbce3eb699bd9746314a9a0c9c",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes decimal reversal, the three membership conditions, and the required unboundedness in the natural numbers.",
+      "credit": "Klaus Brockhaus and Zak Seidov recorded the conjecture in OEIS A133901 in 2007. The fixed TrureTuring declaration proves it.",
+      "motivation": "OEIS A133901 asks whether decimal palindromes whose squares reverse to different perfect squares occur above every natural bound.",
+      "statement": "For a natural number $n$, let $R(n)$ be the natural number obtained by reversing the digits of its usual decimal representation. The Brockhaus–Seidov conjecture asserts that for every natural number $B$, there exist natural numbers $p>B$ and $q$ such that\n$$\nR(p)=p,\\qquad R(p^2)\\ne p^2,\\qquad R(p^2)=q^2.\n$$\nEquivalently, OEIS A133901 has infinitely many terms.",
+      "title": "Brockhaus–Seidov conjecture on the infinitude of OEIS A133901"
+    },
+    "zh": {
+      "contribution": "Lean 目标给出十进制数值逆序和成员的三个条件，并用对每个自然数上界都存在更大成员表达无穷性。",
+      "credit": "Klaus Brockhaus 与 Zak Seidov 于 2007 年在 OEIS A133901 记载该猜想。固定版本的 TrureTuring 声明给出证明。",
+      "motivation": "OEIS A133901 的猜想问的是，平方逆序后得到另一个完全平方数的十进制回文数是否可以任意大。",
+      "statement": "对自然数 $n$，记 $R(n)$ 为将其通常十进制表示的数字逆序后得到的自然数。Brockhaus–Seidov 猜想断言，对任意自然数 $B$，都存在自然数 $p>B$ 和 $q$，满足\n$$\nR(p)=p,\\qquad R(p^2)\\ne p^2,\\qquad R(p^2)=q^2.\n$$\n等价地，OEIS A133901 有无穷多项。",
+      "title": "Brockhaus–Seidov 关于 OEIS A133901 无穷性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101120-BCE3-BrockhausSeidovA133901PalindromeSquareReversal",
+  "review_scope": {
+    "boundary_cases": "Zero has reversal zero and is excluded by the nonpalindromic-square condition. The natural bound zero is included. Reversal reads leading zeros with their numeric value.",
+    "correspondence": {
+      "conclusion": "For each natural B there exists a qualifying p strictly greater than B, with a natural square-root witness q for the reversed square.",
+      "correspondence": "Unfolding the frozen member predicate gives the three displayed conjuncts. The strict-bound condition is equivalent to infinitude of the sequence.",
+      "definitions": "The frozen manuscript and Lean target use ordinary decimal numeric reversal and characterize palindromes by equality with that reversal.",
+      "hypotheses": "All variables range over the naturals with the stated decimal conventions. The three digit and square conditions constrain each member.",
+      "reviewer": "site-review-AW1CCegPVgAx-u5hB1Mh7E22ncaCZEjm7zI7gLjor3I",
+      "scope": "The source review covers the sole infinitude conjecture in A133901 and its member definition. The TrureTuring declaration supplies the later proof.",
+      "source_statement": "A133901 COMMENTS item 2 conjectures that the sequence is infinite. NAME and the first CROSSREFS item give its member conditions."
+    },
+    "dependencies": "Read A133901 NAME, COMMENTS, CROSSREFS, and AUTHOR, together with the quoted A128921 definition. The target uses Mathlib natural-number digit operations.",
+    "domains": "The input n, bound B, member p, and witness q vary over natural numbers. The radix is ten throughout.",
+    "nonvacuity": "The OEIS example at local line 250 exhibits the member 1119111 and its reversed-square root 1109211. The target requires a member above each bound.",
+    "preparer": "site-publication-d4d2c5d2ef5803fbce3eb699bd9746314a9a0c9c",
+    "reviewer": "site-review-AW1CCegPVgAx-u5hB1Mh7E22ncaCZEjm7zI7gLjor3I",
+    "source_sha256": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3",
+    "target_digest": "f4e0d0a9320a4f87c71ae16457aab74ac966b084ccb137b392b9a64da808f317"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Klaus Brockhaus",
+      "Zak Seidov"
+    ],
+    "locator": "A133901, COMMENTS, second item, “Conjecture: Sequence is infinite.” Membership is specified in NAME and in the A128921 description in the first CROSSREFS item.",
+    "path": "README.md",
+    "prior_credit": "Klaus Brockhaus and Zak Seidov posed the conjecture in OEIS A133901 in 2007. The cited TrureTuring Lean theorem proves the full conjecture by establishing that its members are unbounded.",
+    "revision": "d4d2c5d2ef5803fbce3eb699bd9746314a9a0c9c",
+    "sha256": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3"
+  },
+  "source_digest": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3",
+  "sources": {
+    "README.md": {
+      "sha256": "6bb9e7ea9d484a27b09e1ee2af91fc862189fe4cdb1bee8b736f1662727c4be3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The numeric value obtained by reversing the decimal digits of `n`. -/\ndef A133901.rev10 (n : ℕ) : ℕ :=\n  Nat.ofDigits 10 (Nat.digits 10 n).reverse\n\ndef A133901.IsPalindrome10 (n : ℕ) : Prop :=\n  A133901.rev10 n = n\n\n/-- A decimal palindrome whose square reverses to a different square. -/\ndef A133901.IsMember (p : ℕ) : Prop :=\n  A133901.IsPalindrome10 p ∧ ¬ A133901.IsPalindrome10 (p ^ 2) ∧\n    ∃ q : ℕ, A133901.rev10 (p ^ 2) = q ^ 2\n\n/-- OEIS A133901 has a term above every natural bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ p : ℕ, B < p ∧ A133901.IsMember p\n",
+    "state": "preparing",
+    "target_digest": "f4e0d0a9320a4f87c71ae16457aab74ac966b084ccb137b392b9a64da808f317"
+  },
+  "target_id": "proposition"
+}
